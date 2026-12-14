@@ -243,30 +243,30 @@ func _build_start_menu() -> void:
 	_menu_overlay.add_child(center)
 
 	var card := PanelContainer.new()
-	card.custom_minimum_size = Vector2(640, 0)
+	card.custom_minimum_size = Vector2(580, 0)
 	card.add_theme_stylebox_override("panel", _style_panel(Color(0.10, 0.13, 0.18, 0.98), Color(0.95, 0.65, 0.14), 8))
 	center.add_child(card)
 
 	var vb := VBoxContainer.new()
-	vb.add_theme_constant_override("separation", 12)
+	vb.add_theme_constant_override("separation", 10)
 	card.add_child(vb)
 
 	_menu_title = Label.new()
 	_menu_title.text = "RED PROTOCOL — GUERRA FRÍA 3D"
-	_menu_title.add_theme_font_size_override("font_size", 26)
+	_menu_title.add_theme_font_size_override("font_size", 24)
 	_menu_title.add_theme_color_override("font_color", Color(0.98, 0.78, 0.22))
 	vb.add_child(_menu_title)
 
 	_menu_sub = Label.new()
-	_menu_sub.text = "Hito 1 Godot 4: Pacto Rojo vs Alianza Occidental • Tierra, Aire, Antiaéreos y Escaramuzas 2-4 Jugadores"
+	_menu_sub.text = "Pacto Rojo vs Alianza Occidental • Tierra, Aire, Antiaéreos y Escaramuzas 2-4 Jugadores"
 	_menu_sub.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	vb.add_child(_menu_sub)
 
 	# Selector de Facción
 	var fac_lbl := Label.new(); fac_lbl.text = "1. Elige tu Civilización:"; vb.add_child(fac_lbl)
 	var fac_row := HBoxContainer.new(); fac_row.add_theme_constant_override("separation", 8); vb.add_child(fac_row)
-	var btn_red := Button.new(); btn_red.text = "🔴 PACTO ROJO (Tesla + Apocalipsis + MiG + Kirov)"; btn_red.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var btn_west := Button.new(); btn_west.text = "🔵 ALIANZA OCCIDENTAL (Prisma + Abrams + Apache + SAM)"; btn_west.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var btn_red := Button.new(); btn_red.text = "🔴 PACTO ROJO\nTesla • Apocalipsis • MiG • Kirov"; btn_red.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var btn_west := Button.new(); btn_west.text = "🔵 ALIANZA OCCIDENTAL\nPrisma • Abrams • Apache • SAM"; btn_west.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	btn_red.pressed.connect(func():
 		_sel_faction = GameData.FACTION_RED
 		btn_red.modulate = Color(1.2, 0.85, 0.85); btn_west.modulate = Color(0.7, 0.7, 0.7)
@@ -282,7 +282,7 @@ func _build_start_menu() -> void:
 	var map_lbl := Label.new(); map_lbl.text = "2. Elige el Mapa:"; vb.add_child(map_lbl)
 	var map_row := HBoxContainer.new(); map_row.add_theme_constant_override("separation", 8); vb.add_child(map_row)
 	var btn_m1 := Button.new(); btn_m1.text = "🌉 Frontera de Hierro"; btn_m1.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var btn_m2 := Button.new(); btn_m2.text = "🌊 Bahía Guerra Fría (Mar + Puentes)"; btn_m2.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var btn_m2 := Button.new(); btn_m2.text = "🌊 Bahía Guerra Fría"; btn_m2.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	btn_m1.pressed.connect(func(): _sel_map = "iron_border"; btn_m1.modulate = Color(1.2, 1.1, 0.8); btn_m2.modulate = Color(0.7, 0.7, 0.7))
 	btn_m2.pressed.connect(func(): _sel_map = "burning_archipelago"; btn_m2.modulate = Color(0.85, 1.1, 1.25); btn_m1.modulate = Color(0.7, 0.7, 0.7))
 	btn_m1.modulate = Color(1.2, 1.1, 0.8); btn_m2.modulate = Color(0.7, 0.7, 0.7)
