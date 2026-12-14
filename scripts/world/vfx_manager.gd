@@ -327,7 +327,8 @@ func _process(delta: float) -> void:
 		cur_p.y += sin(clampf(t, 0.0, 1.0) * PI) * float(p["arc_h"])
 
 		if is_instance_valid(n):
-			var vel := cur_p - Vector3(p["pos"])
+			var prev_pos: Vector3 = p["pos"]
+			var vel: Vector3 = cur_p - prev_pos
 			if vel.length_squared() > 0.001:
 				n.look_at(cur_p + vel, Vector3.UP)
 			n.position = cur_p

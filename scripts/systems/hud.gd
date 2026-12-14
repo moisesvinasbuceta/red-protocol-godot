@@ -382,10 +382,13 @@ func update_hud() -> void:
 
 	# Sincronizar estado de botones de la barra lateral
 	var queues: Dictionary = _main.get("player_queues")
-	for btn in _build_grid.get_children():
+	for child in _build_grid.get_children():
+		var btn: Button = child as Button
+		if btn == null:
+			continue
 		var id_s: String = str(btn.get_meta("item_id"))
 		var tk: String = str(btn.get_meta("tab_key"))
-		var is_unit := tk == "units"
+		var is_unit: bool = tk == "units"
 		var def: Dictionary = GameData.UNITS[id_s] if is_unit else GameData.BUILDINGS[id_s]
 		var cost: int = int(def["cost"])
 		var req_ok: bool = true
@@ -402,12 +405,12 @@ func update_hud() -> void:
 		var busy_other: bool = q != null and str(q["id"]) != id_s
 
 		btn.disabled = (not req_ok) or busy_other or ((not is_q) and creds < cost)
-		var sub := ""
+		var sub: String = ""
 		if is_ready:
 			sub = "▶ COLOCAR"
 			btn.modulate = Color(0.65, 1.35, 0.75)
 		elif is_q:
-			var pct := int(float(q["progress"]) / float(q["total"]) * 100.0)
+			var pct: int = int(float(q["progress"]) / float(q["total"]) * 100.0)
 			sub = ("x%d (%d%%)" % [int(q.get("count", 1)), pct]) if is_unit else ("%d%%" % pct)
 			btn.modulate = Color(0.8, 1.1, 1.3)
 		elif not req_ok:
@@ -415,7 +418,7 @@ func update_hud() -> void:
 			sub = "Req: " + str(GameData.BUILDINGS[req_key]["name"])
 			btn.modulate = Color(0.75, 0.75, 0.75)
 		else:
-			var air_tag := " ✈" if (is_unit and str(def.get("layer", "ground")) == "air") else ""
+			var air_tag: String = " ✈" if (is_unit and str(def.get("layer", "ground")) == "air") else ""
 			sub = "$%d%s" % [cost, air_tag]
 			btn.modulate = Color.WHITE
 

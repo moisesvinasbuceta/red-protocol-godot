@@ -177,30 +177,31 @@ func _steer_toward(goal: Vector3, delta: float, map_ref: MapBuilder, all_units: 
 	var dir := diff.normalized()
 
 	# Separación suave entre unidades del mismo plano (tierra o aire)
-	var sep := Vector3.ZERO
+	var sep: Vector3 = Vector3.ZERO
 	var my_r: float = float(def.get("radius", 1.5))
-	for other in all_units:
-		if other == self or not is_instance_valid(other) or other.is_dead or other.is_air != is_air:
+	for item in all_units:
+		var other: RTSUnit = item as RTSUnit
+		if other == null or other == self or not is_instance_valid(other) or other.is_dead or other.is_air != is_air:
 			continue
-		var od := global_position - other.global_position
+		var od: Vector3 = global_position - other.global_position
 		od.y = 0.0
-		var min_d := my_r + float(other.def.get("radius", 1.5)) + 0.8
-		var d2 := od.length_squared()
+		var min_d: float = my_r + float(other.def.get("radius", 1.5)) + 0.8
+		var d2: float = od.length_squared()
 		if d2 > 0.001 and d2 < min_d * min_d:
 			sep += od.normalized() * ((min_d - sqrt(d2)) * 1.6)
 
-	var move_vec := (dir + sep * 0.45).normalized()
-	var desired_yaw := atan2(move_vec.x, move_vec.z)
-	var yaw_diff := wrapf(desired_yaw - rotation.y, -PI, PI)
+	var move_vec: Vector3 = (dir + sep * 0.45).normalized()
+	var desired_yaw: float = atan2(move_vec.x, move_vec.z)
+	var yaw_diff: float = wrapf(desired_yaw - rotation.y, -PI, PI)
 	rotation.y += clampf(yaw_diff, -delta * 5.2, delta * 5.2)
 
 	# Inclinación realista al virar para cazas/helicópteros!
 	if is_air:
 		_mesh_root.rotation.z = lerpf(_mesh_root.rotation.z, clampf(-yaw_diff * 0.75, -0.55, 0.55), delta * 6.0)
 
-	var next_pos := global_position + move_vec * spd * delta
+	var next_pos: Vector3 = global_position + move_vec * spd * delta
 	if is_air:
-		var half := map_ref.map_size * 0.5 - 2.0
+		var half: float = map_ref.map_size * 0.5 - 2.0
 		global_position.x = clampf(next_pos.x, -half, half)
 		global_position.z = clampf(next_pos.z, -half, half)
 	else:
@@ -216,26 +217,26 @@ func _bridge_waypoint(from_p: Vector3, to_p: Vector3, map_ref: MapBuilder) -> Ve
 	if map_ref.map_id == "iron_border":
 		# Río vertical en X=0 con puentes en Z = -48, 0, +48
 		if (from_p.x < -7.5 and to_p.x > 7.5) or (from_p.x > 7.5 and to_p.x < -7.5):
-			var best_z := 0.0
-			var best_d := 1e9
-			for bz in [-48.0, 0.0, 48.0]:
-				var d := absf(from_p.z - bz) + absf(to_p.z - bz) * 0.5
+			var best_z: float = 0.0
+			var best_d: float = 1e9
+			for bz: float in [-48.0, 0.0, 48.0]:
+				var d: float = absf(from_p.z - bz) + absf(to_p.z - bz) * 0.5
 				if d < best_d:
 					best_d = d; best_z = bz
-			var entry_x := -9.5 if from_p.x < 0.0 else 9.5
+			var entry_x: float = -9.5 if from_p.x < 0.0 else 9.5
 			if absf(from_p.z - best_z) > 4.8:
 				return Vector3(entry_x, 0.0, best_z)
 			return Vector3(0.0, 0.0, best_z)
 	else:
 		# Canal horizontal en Z=0 con puentes en X = -42, 0, +42
 		if (from_p.z < -8.5 and to_p.z > 8.5) or (from_p.z > 8.5 and to_p.z < -8.5):
-			var best_x := 0.0
-			var best_d := 1e9
-			for bx in [-42.0, 0.0, 42.0]:
-				var d := absf(from_p.x - bx) + absf(to_p.x - bx) * 0.5
+			var best_x: float = 0.0
+			var best_d: float = 1e9
+			for bx: float in [-42.0, 0.0, 42.0]:
+				var d: float = absf(from_p.x - bx) + absf(to_p.x - bx) * 0.5
 				if d < best_d:
 					best_d = d; best_x = bx
-			var entry_z := -10.5 if from_p.z < 0.0 else 10.5
+			var entry_z: float = -10.5 if from_p.z < 0.0 else 10.5
 			if absf(from_p.x - best_x) > 5.0:
 				return Vector3(best_x, 0.0, entry_z)
 			return Vector3(best_x, 0.0, 0.0)

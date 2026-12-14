@@ -36,7 +36,7 @@ func tick(delta: float, main_ref: Node) -> void:
 		_launch_attack_wave(main_ref)
 
 func _launch_attack_wave(main_ref: Node) -> void:
-	var target_hq: Node3D = main_ref.call("find_nearest_enemy_hq", player_id)
+	var target_hq: RTSBuilding = main_ref.call("find_nearest_enemy_hq", player_id) as RTSBuilding
 	if not is_instance_valid(target_hq):
 		return
 
